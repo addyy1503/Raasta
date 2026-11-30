@@ -1,16 +1,61 @@
-const API_BASE = window.location.protocol === "file:" ? "http://localhost:8000" : "http://" + window.location.hostname + ":8000";
+let API_BASE = "";
+
+async function resolveApiBase() {
+  if (window.location.protocol !== "file:") {
+    try {
+      const res = await fetch("/api/health");
+      if (res.ok) return;
+    } catch (e) {}
+  }
+  API_BASE = `http://${window.location.hostname || "127.0.0.1"}:8000`;
+}
 
 const state = { lang: localStorage.getItem("raasta_lang") || null };
 
 const el = (id) => document.getElementById(id);
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function speak(text, lang) {
+let currentAudio = null;
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+}
+
+function playBase64(b64) {
+  stopSpeaking();
+  currentAudio = new Audio(`data:audio/wav;base64,${b64}`);
+  currentAudio.play();
+}
+
+function browserSpeak(text, lang) {
   if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang || state.lang || "en-IN";
+  u.lang = lang;
   window.speechSynthesis.speak(u);
+}
+
+async function speak(text, lang) {
+  lang = lang || state.lang || "en-IN";
+  stopSpeaking();
+  if (state.sarvamConfigured && lang !== "en-IN") {
+    try {
+      const res = await fetch(`${API_BASE}/api/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang }),
+      });
+      const data = await res.json();
+      if (data.audio_base64) {
+        playBase64(data.audio_base64);
+        return;
+      }
+    } catch (e) {}
+  }
+  browserSpeak(text, lang);
 }
 
 function showScreen() {
@@ -68,7 +113,7 @@ function startRecognition(lang, onResult) {
     alert("Voice input is not supported in this browser. Try Chrome on Android/desktop.");
     return null;
   }
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopSpeaking();
   const rec = new SpeechRec();
   rec.lang = lang;
   rec.interimResults = false;
@@ -107,7 +152,7 @@ async function planTrip(text) {
     const data = await res.json();
     if (!data.matched) {
       el("transcript").textContent = data.message;
-      speak(data.message);
+      speak(data.message, "en-IN");
       return;
     }
     el("trip-dest").textContent = `${data.origin} → ${data.destination}`;
@@ -120,7 +165,7 @@ async function planTrip(text) {
     el("trip-card").dataset.payload = JSON.stringify(data);
 
     const summary = `Take the ${data.mode} on ${data.line}. Board at ${data.board_stop}. Get off at ${data.alight_stop}. It takes about ${data.eta_min} minutes and costs ${data.fare_inr} rupees.`;
-    speak(summary);
+    speak(summary, "en-IN");
   } catch (e) {
     el("transcript").textContent = "Could not reach the server. Is the backend running?";
   }
@@ -151,14 +196,14 @@ function runTripSimulation(stops) {
     if (i >= stops.length) {
       el("live-stop").textContent = "Arrived!";
       renderStepper(stops, stops.length);
-      speak(`You have arrived at ${stops[stops.length - 1]}.`);
+      speak(`You have arrived at ${stops[stops.length - 1]}.`, "en-IN");
       clearInterval(tripTimer);
       return;
     }
     el("live-stop").textContent = stops[i];
     renderStepper(stops, i);
     const msg = i === stops.length - 1 ? `Next stop, ${stops[i]}. Get off here.` : `Next stop, ${stops[i]}.`;
-    speak(msg);
+    speak(msg, "en-IN");
     i++;
   };
   announce();
@@ -250,7 +295,7 @@ async function voiceTranslate(blob, from, to, textId, cls) {
     logTalk(data.transcript, cls);
     logTalk(data.translated, cls === "kn" ? "user" : "kn");
     if (data.audio_base64) {
-      new Audio(`data:audio/wav;base64,${data.audio_base64}`).play();
+      playBase64(data.audio_base64);
     }
   } catch (e) {
     logTalk("(could not reach voice translation service)", cls);
@@ -310,6 +355,8 @@ async function loadQuickDestinations() {
   }
 }
 
-checkHealth();
-loadQuickDestinations();
 showScreen();
+resolveApiBase().then(() => {
+  checkHealth();
+  loadQuickDestinations();
+});

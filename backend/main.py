@@ -137,6 +137,29 @@ async def translate(req: TranslateRequest):
         return {"translated": None, "provider": "gemini", "error": str(e)}
 
 
+def sarvam_error(e):
+    body = getattr(e, "body", None)
+    if isinstance(body, dict):
+        return body.get("error", {}).get("message", str(e))
+    return str(e)
+
+
+class TTSRequest(BaseModel):
+    text: str
+    lang: str
+
+
+@app.post("/api/tts")
+def tts(req: TTSRequest):
+    if not sarvam_client:
+        return {"error": "key not set"}
+    try:
+        out = sarvam_client.text_to_speech.convert(text=req.text, language_code=req.lang)
+        return {"audio_base64": out.audios[0]}
+    except Exception as e:
+        return {"error": sarvam_error(e)}
+
+
 @app.post("/api/voice-translate")
 def voice_translate(
     audio: UploadFile = File(...),
@@ -146,27 +169,30 @@ def voice_translate(
     if not sarvam_client:
         return {"error": "key not set"}
     audio_bytes = audio.file.read()
+    content_type = (audio.content_type or "audio/webm").split(";")[0].strip()
     try:
         stt = sarvam_client.speech_to_text.transcribe(
-            file=(audio.filename, audio_bytes, audio.content_type),
+            file=(audio.filename, audio_bytes, content_type),
             language_code=source_lang,
         )
+        if not stt.transcript.strip():
+            return {"error": "Didn't catch that. Hold the mic a bit longer and speak clearly."}
         translation = sarvam_client.text.translate(
             input=stt.transcript,
             source_language_code=source_lang,
             target_language_code=target_lang,
         )
-        tts = sarvam_client.text_to_speech.convert(
+        speech = sarvam_client.text_to_speech.convert(
             text=translation.translated_text,
             language_code=target_lang,
         )
         return {
             "transcript": stt.transcript,
             "translated": translation.translated_text,
-            "audio_base64": tts.audios[0],
+            "audio_base64": speech.audios[0],
         }
     except Exception as e:
-        return {"error": str(e)}
+        return {"error": sarvam_error(e)}
 
 
 @app.post("/api/plan-trip")
