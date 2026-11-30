@@ -58,10 +58,25 @@ async function speak(text, lang) {
   browserSpeak(text, lang);
 }
 
+const LANG_NAMES = {
+  "hi-IN": "हिन्दी (Hindi)",
+  "kn-IN": "ಕನ್ನಡ (Kannada)",
+  "mr-IN": "मराठी (Marathi)",
+  "bn-IN": "বাংলা (Bengali)",
+  "ta-IN": "தமிழ் (Tamil)",
+  "te-IN": "తెలుగు (Telugu)",
+  "ml-IN": "മലയാളം (Malayalam)",
+  "gu-IN": "ગુજરાતી (Gujarati)",
+  "pa-IN": "ਪੰਜਾਬੀ (Punjabi)",
+  "od-IN": "ଓଡ଼ିଆ (Odia)",
+  "en-IN": "English",
+};
+
 function showScreen() {
   if (state.lang) {
     el("lang-screen").classList.add("hidden");
     el("home-screen").classList.remove("hidden");
+    el("talk-user-lang-label").textContent = LANG_NAMES[state.lang] || "You";
   } else {
     el("lang-screen").classList.remove("hidden");
     el("home-screen").classList.add("hidden");
@@ -123,8 +138,87 @@ function startRecognition(lang, onResult) {
   return rec;
 }
 
+const NEXT_STOP_TEMPLATES = {
+  "hi-IN": (s, last) => (last ? `अगला स्टॉप, ${s}। यहाँ उतर जाएं।` : `अगला स्टॉप, ${s}।`),
+  "kn-IN": (s, last) => (last ? `ಮುಂದಿನ ನಿಲ್ದಾಣ, ${s}. ಇಲ್ಲಿ ಇಳಿಯಿರಿ.` : `ಮುಂದಿನ ನಿಲ್ದಾಣ, ${s}.`),
+  "mr-IN": (s, last) => (last ? `पुढचा थांबा, ${s}. येथे उतरा.` : `पुढचा थांबा, ${s}.`),
+  "ta-IN": (s, last) => (last ? `அடுத்த நிறுத்தம், ${s}. இங்கே இறங்கவும்.` : `அடுத்த நிறுத்தம், ${s}.`),
+  "te-IN": (s, last) => (last ? `తదుపరి స్టాప్, ${s}. ఇక్కడ దిగండి.` : `తదుపరి స్టాప్, ${s}.`),
+  "bn-IN": (s, last) => (last ? `পরবর্তী স্টপ, ${s}। এখানে নেমে যান।` : `পরবর্তী স্টপ, ${s}।`),
+  "ml-IN": (s, last) => (last ? `അടുത്ത സ്റ്റോപ്പ്, ${s}. ഇവിടെ ഇറങ്ങുക.` : `അടുത്ത സ്റ്റോപ്പ്, ${s}.`),
+  "gu-IN": (s, last) => (last ? `આગળનું સ્ટોપ, ${s}. અહીં ઉતરો.` : `આગળનું સ્ટોપ, ${s}.`),
+  "pa-IN": (s, last) => (last ? `ਅਗਲਾ ਸਟਾਪ, ${s}। ਇੱਥੇ ਉਤਰੋ।` : `ਅਗਲਾ ਸਟਾਪ, ${s}।`),
+  "od-IN": (s, last) => (last ? `ପରବର୍ତ୍ତୀ ଷ୍ଟପ୍, ${s}। ଏଠାରେ ଓହ୍ଲାନ୍ତୁ।` : `ପରବର୍ତ୍ତୀ ଷ୍ଟପ୍, ${s}।`),
+  "en-IN": (s, last) => (last ? `Next stop, ${s}. Get off here.` : `Next stop, ${s}.`),
+};
+
+const ARRIVED_TEMPLATES = {
+  "hi-IN": (s) => `आप ${s} पहुँच गए हैं।`,
+  "kn-IN": (s) => `ನೀವು ${s} ತಲುಪಿದ್ದೀರಿ.`,
+  "mr-IN": (s) => `तुम्ही ${s} येथे पोहोचला आहात.`,
+  "ta-IN": (s) => `நீங்கள் ${s} வந்துவிட்டீர்கள்.`,
+  "te-IN": (s) => `మీరు ${s} చేరుకున్నారు.`,
+  "bn-IN": (s) => `আপনি ${s} পৌঁছে গেছেন।`,
+  "ml-IN": (s) => `നിങ്ങൾ ${s} എത്തിയിരിക്കുന്നു.`,
+  "gu-IN": (s) => `તમે ${s} પહોંચી ગયા છો.`,
+  "pa-IN": (s) => `ਤੁਸੀਂ ${s} ਪਹੁੰਚ ਗਏ ਹੋ।`,
+  "od-IN": (s) => `ଆପଣ ${s} ରେ ପହଞ୍ଚିଗଲେ।`,
+  "en-IN": (s) => `You have arrived at ${s}.`,
+};
+
+function renderTripCard(data) {
+  if (!data.matched) {
+    const msg = data.message || "Could not recognise that stop.";
+    el("transcript").textContent = msg;
+    speak(msg, data.reply_lang || state.lang || "en-IN");
+    return;
+  }
+  el("trip-dest").textContent = `${data.origin} → ${data.destination}`;
+  el("trip-mode").textContent = `${data.mode} (${data.line})`;
+  el("trip-board").textContent = data.board_stop;
+  el("trip-alight").textContent = data.alight_stop;
+  el("trip-time").textContent = `${data.eta_min} min`;
+  el("trip-fare").textContent = data.fare_inr;
+  el("trip-card").classList.remove("hidden");
+  el("trip-card").dataset.payload = JSON.stringify(data);
+
+  const fallbackSummary = `Take the ${data.mode} on ${data.line}. Board at ${data.board_stop}. Get off at ${data.alight_stop}. It takes about ${data.eta_min} minutes and costs ${data.fare_inr} rupees.`;
+  const summary = data.summary || fallbackSummary;
+  speak(summary, data.reply_lang || state.lang || "en-IN");
+}
+
 // ---- Mode 1: Get There ----
-el("mic-btn").addEventListener("click", () => {
+el("mic-btn").addEventListener("click", async () => {
+  if (state.sarvamConfigured) {
+    if (recorders["get-there"]) {
+      recorders["get-there"].recorder.stop();
+      return;
+    }
+    el("trip-card").classList.add("hidden");
+    el("trip-live").classList.add("hidden");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      const chunks = [];
+      recorder.ondataavailable = (e) => chunks.push(e.data);
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        delete recorders["get-there"];
+        el("mic-btn").classList.remove("listening");
+        el("transcript").textContent = "Understanding...";
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+        await voicePlanTrip(blob);
+      };
+      recorders["get-there"] = { recorder, chunks };
+      recorder.start();
+      el("mic-btn").classList.add("listening");
+      el("transcript").textContent = "Listening... (tap mic again to stop)";
+    } catch (e) {
+      el("transcript").textContent = "Microphone access denied. Allow mic from the address bar.";
+    }
+    return;
+  }
+
   el("mic-btn").classList.add("listening");
   el("transcript").textContent = "Listening...";
   el("trip-card").classList.add("hidden");
@@ -142,6 +236,28 @@ el("mic-btn").addEventListener("click", () => {
   }
 });
 
+async function voicePlanTrip(blob) {
+  const form = new FormData();
+  form.append("audio", blob, "audio.webm");
+  form.append("lang", state.lang || "auto");
+  try {
+    const res = await fetch(`${API_BASE}/api/voice-plan-trip`, { method: "POST", body: form });
+    const data = await res.json();
+    if (data.error) {
+      el("transcript").textContent = data.error;
+      return;
+    }
+    if (data.detected_lang && data.detected_lang !== "unknown") {
+      state.lang = data.detected_lang;
+      localStorage.setItem("raasta_lang", state.lang);
+    }
+    el("transcript").textContent = `"${data.transcript}" (${data.detected_lang || state.lang})`;
+    renderTripCard(data);
+  } catch (e) {
+    el("transcript").textContent = "Could not reach the server. Is the backend running?";
+  }
+}
+
 async function planTrip(text) {
   try {
     const res = await fetch(`${API_BASE}/api/plan-trip`, {
@@ -150,22 +266,11 @@ async function planTrip(text) {
       body: JSON.stringify({ text, lang: state.lang }),
     });
     const data = await res.json();
-    if (!data.matched) {
-      el("transcript").textContent = data.message;
-      speak(data.message, "en-IN");
-      return;
+    if (data.detected_lang && data.detected_lang !== "unknown") {
+      state.lang = data.detected_lang;
+      localStorage.setItem("raasta_lang", state.lang);
     }
-    el("trip-dest").textContent = `${data.origin} → ${data.destination}`;
-    el("trip-mode").textContent = `${data.mode} (${data.line})`;
-    el("trip-board").textContent = data.board_stop;
-    el("trip-alight").textContent = data.alight_stop;
-    el("trip-time").textContent = `${data.eta_min} min`;
-    el("trip-fare").textContent = data.fare_inr;
-    el("trip-card").classList.remove("hidden");
-    el("trip-card").dataset.payload = JSON.stringify(data);
-
-    const summary = `Take the ${data.mode} on ${data.line}. Board at ${data.board_stop}. Get off at ${data.alight_stop}. It takes about ${data.eta_min} minutes and costs ${data.fare_inr} rupees.`;
-    speak(summary, "en-IN");
+    renderTripCard(data);
   } catch (e) {
     el("transcript").textContent = "Could not reach the server. Is the backend running?";
   }
@@ -192,18 +297,20 @@ function renderStepper(stops, currentIdx) {
 
 function runTripSimulation(stops) {
   let i = 0;
+  const lang = state.lang || "en-IN";
+  const nextFn = NEXT_STOP_TEMPLATES[lang] || NEXT_STOP_TEMPLATES["en-IN"];
+  const arrivedFn = ARRIVED_TEMPLATES[lang] || ARRIVED_TEMPLATES["en-IN"];
   const announce = () => {
     if (i >= stops.length) {
       el("live-stop").textContent = "Arrived!";
       renderStepper(stops, stops.length);
-      speak(`You have arrived at ${stops[stops.length - 1]}.`, "en-IN");
+      speak(arrivedFn(stops[stops.length - 1]), lang);
       clearInterval(tripTimer);
       return;
     }
     el("live-stop").textContent = stops[i];
     renderStepper(stops, i);
-    const msg = i === stops.length - 1 ? `Next stop, ${stops[i]}. Get off here.` : `Next stop, ${stops[i]}.`;
-    speak(msg, "en-IN");
+    speak(nextFn(stops[i], i === stops.length - 1), lang);
     i++;
   };
   announce();
@@ -276,8 +383,17 @@ function setupTalkMic(btnId, textId, fromLang, toLang, cls) {
   });
 }
 
-setupTalkMic("talk-mic-user", "talk-user-text", () => state.lang, "kn-IN", "user");
-setupTalkMic("talk-mic-kn", "talk-kn-text", "kn-IN", () => state.lang, "kn");
+const getTargetLang = () => (el("talk-target-lang") ? el("talk-target-lang").value : "kn-IN");
+
+if (el("talk-target-lang")) {
+  el("talk-target-lang").addEventListener("change", () => {
+    const val = getTargetLang();
+    el("talk-target-label").textContent = LANG_NAMES[val] || val;
+  });
+}
+
+setupTalkMic("talk-mic-user", "talk-user-text", () => (state.sarvamConfigured ? "auto" : state.lang), getTargetLang, "user");
+setupTalkMic("talk-mic-kn", "talk-kn-text", getTargetLang, () => state.lang, "kn");
 
 async function voiceTranslate(blob, from, to, textId, cls) {
   const form = new FormData();
@@ -290,6 +406,10 @@ async function voiceTranslate(blob, from, to, textId, cls) {
     if (data.error) {
       logTalk(`(voice translation failed: ${data.error})`, cls);
       return;
+    }
+    if (cls === "user" && data.detected_lang && data.detected_lang !== "unknown") {
+      state.lang = data.detected_lang;
+      localStorage.setItem("raasta_lang", state.lang);
     }
     el(textId).textContent = data.transcript;
     logTalk(data.transcript, cls);
@@ -340,7 +460,7 @@ async function loadQuickDestinations() {
   try {
     const res = await fetch(`${API_BASE}/api/stops`);
     const data = await res.json();
-    const picks = data.stops.filter((s) => s !== data.origin_default).slice(0, 4);
+    const picks = data.stops.filter((s) => s !== data.origin_default).slice(0, 8);
     el("quick-dest").innerHTML = picks
       .map((s) => `<button class="phrase-btn" data-dest="${s}">${s}</button>`)
       .join("");

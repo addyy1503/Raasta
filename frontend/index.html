@@ -17,9 +17,15 @@
   <p class="sub">अपनी भाषा चुनें / Choose your language</p>
   <div class="lang-grid">
     <button class="lang-btn" data-lang="hi-IN" data-name="हिन्दी">हिन्दी</button>
+    <button class="lang-btn" data-lang="kn-IN" data-name="ಕನ್ನಡ">ಕನ್ನಡ</button>
+    <button class="lang-btn" data-lang="mr-IN" data-name="मराठी">मराठी</button>
+    <button class="lang-btn" data-lang="bn-IN" data-name="বাংলা">বাংলা</button>
     <button class="lang-btn" data-lang="ta-IN" data-name="தமிழ்">தமிழ்</button>
     <button class="lang-btn" data-lang="te-IN" data-name="తెలుగు">తెలుగు</button>
-    <button class="lang-btn" data-lang="bn-IN" data-name="বাংলা">বাংলা</button>
+    <button class="lang-btn" data-lang="ml-IN" data-name="മലയാളം">മലയാളം</button>
+    <button class="lang-btn" data-lang="gu-IN" data-name="ગુજરાતી">ગુજરાતી</button>
+    <button class="lang-btn" data-lang="pa-IN" data-name="ਪੰਜਾਬੀ">ਪੰਜਾਬੀ</button>
+    <button class="lang-btn" data-lang="od-IN" data-name="ଓଡ଼ିଆ">ଓଡ଼ିଆ</button>
     <button class="lang-btn" data-lang="en-IN" data-name="English">English</button>
   </div>
 </div>
@@ -66,7 +72,17 @@
         <p id="talk-user-text" class="transcript"></p>
       </div>
       <div class="split-pane">
-        <h3>ಕನ್ನಡ (Kannada)</h3>
+        <h3 id="talk-target-label">ಕನ್ನಡ (Kannada)</h3>
+        <select id="talk-target-lang" style="margin-bottom:6px;padding:4px 8px;border-radius:8px;border:1px solid #ddd;font-size:0.8rem;">
+          <option value="kn-IN" selected>ಕನ್ನಡ (Kannada)</option>
+          <option value="hi-IN">हिन्दी (Hindi)</option>
+          <option value="ta-IN">தமிழ் (Tamil)</option>
+          <option value="te-IN">తెలుగు (Telugu)</option>
+          <option value="ml-IN">മലയാളം (Malayalam)</option>
+          <option value="mr-IN">मराठी (Marathi)</option>
+          <option value="bn-IN">বাংলা (Bengali)</option>
+          <option value="en-IN">English</option>
+        </select>
         <button id="talk-mic-kn" class="mic-btn small">🎤</button>
         <p id="talk-kn-text" class="transcript"></p>
       </div>
@@ -74,8 +90,17 @@
     <div id="talk-log" class="talk-log"></div>
     <div class="quick-phrases">
       <button class="phrase-btn" data-kn="ಮೀಟರ್ ಹಾಕ್ತೀರಾ?">Will you go by meter?</button>
+      <button class="phrase-btn" data-kn="ಇಲ್ಲಿ ನಿಲ್ಲಿಸಿ">Stop here, please</button>
       <button class="phrase-btn" data-kn="ಇದು ಎಷ್ಟು?">How much is this?</button>
+      <button class="phrase-btn" data-kn="ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ">Reduce price a little</button>
+      <button class="phrase-btn" data-kn="ಯುಪಿಐ ತಗೋತೀರಾ?">Do you take UPI?</button>
+      <button class="phrase-btn" data-kn="ಒಂದು ಟಿಕೆಟ್ ಕೊಡಿ">One ticket, please</button>
+      <button class="phrase-btn" data-kn="ಈ ಬಸ್ ಮೆಜೆಸ್ಟಿಕ್‌ಗೆ ಹೋಗುತ್ತಾ?">Does this go to Majestic?</button>
+      <button class="phrase-btn" data-kn="ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಎಲ್ಲಿದೆ?">Where is the Metro?</button>
+      <button class="phrase-btn" data-kn="ಇಲ್ಲಿಂದ ಎಷ್ಟು ದೂರ?">How far from here?</button>
+      <button class="phrase-btn" data-kn="ನನಗೆ ಕನ್ನಡ ಗೊತ್ತಿಲ್ಲ">I don't know Kannada</button>
       <button class="phrase-btn" data-kn="ಸ್ವಲ್ಪ ನಿಧಾನ ಮಾತಾಡಿ">Please speak slowly</button>
+      <button class="phrase-btn" data-kn="ದಯವಿಟ್ಟು ಸಹಾಯ ಮಾಡಿ">Please help me</button>
       <button class="phrase-btn" data-kn="ಧನ್ಯವಾದಗಳು">Thank you</button>
     </div>
   </section>

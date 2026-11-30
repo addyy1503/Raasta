@@ -1,19 +1,132 @@
 {
   "origin_default": "Majestic",
   "stops": [
-    "Majestic", "Silk Board", "Electronic City", "Whitefield", "Indiranagar",
-    "MG Road", "Koramangala", "Marathahalli", "Hebbal", "Yeshwanthpur",
-    "Banashankari", "Jayanagar", "KR Puram", "Airport", "Yelahanka"
+    "Majestic",
+    "Silk Board",
+    "Electronic City",
+    "Whitefield",
+    "Indiranagar",
+    "MG Road",
+    "Koramangala",
+    "Marathahalli",
+    "Hebbal",
+    "Yeshwanthpur",
+    "Banashankari",
+    "Jayanagar",
+    "KR Puram",
+    "Airport",
+    "Yelahanka",
+    "HSR Layout",
+    "BTM Layout",
+    "Bellandur",
+    "Sarjapur Road",
+    "JP Nagar",
+    "Rajajinagar",
+    "Malleswaram",
+    "Vijayanagar",
+    "Bannerghatta",
+    "Domlur",
+    "Ulsoor",
+    "Shivajinagar",
+    "Cubbon Park",
+    "Lalbagh",
+    "Peenya",
+    "Kengeri",
+    "RR Nagar",
+    "Basavanagudi",
+    "Frazer Town",
+    "RT Nagar",
+    "Brookefield",
+    "Kundalahalli",
+    "Hoodi",
+    "Mahadevapura",
+    "Nagavara",
+    "Manyata Tech Park",
+    "Hennur",
+    "Kammanahalli",
+    "Kalyan Nagar",
+    "Banaswadi",
+    "Tin Factory",
+    "Baiyappanahalli",
+    "Bommanahalli"
   ],
   "aliases": {
     "e city": "Electronic City",
     "ecity": "Electronic City",
+    "electronic city": "Electronic City",
     "silkboard": "Silk Board",
+    "silk board": "Silk Board",
     "kr pura": "KR Puram",
+    "k r puram": "KR Puram",
+    "kr puram": "KR Puram",
     "whitefeild": "Whitefield",
+    "white field": "Whitefield",
     "mg road": "MG Road",
+    "m g road": "MG Road",
+    "mahatma gandhi road": "MG Road",
     "koramangla": "Koramangala",
-    "marathalli": "Marathahalli"
+    "kora mangala": "Koramangala",
+    "marathalli": "Marathahalli",
+    "marath halli": "Marathahalli",
+    "indira nagar": "Indiranagar",
+    "indiranagara": "Indiranagar",
+    "jaya nagar": "Jayanagar",
+    "jp nagar": "JP Nagar",
+    "j p nagar": "JP Nagar",
+    "hsr": "HSR Layout",
+    "h s r": "HSR Layout",
+    "hsr layout": "HSR Layout",
+    "btm": "BTM Layout",
+    "b t m": "BTM Layout",
+    "btm layout": "BTM Layout",
+    "rr nagar": "RR Nagar",
+    "r r nagar": "RR Nagar",
+    "rajarajeshwari nagar": "RR Nagar",
+    "rt nagar": "RT Nagar",
+    "r t nagar": "RT Nagar",
+    "kempegowda airport": "Airport",
+    "bengaluru airport": "Airport",
+    "bangalore airport": "Airport",
+    "kia": "Airport",
+    "manyata": "Manyata Tech Park",
+    "sarjapur": "Sarjapur Road",
+    "bannerghatta road": "Bannerghatta",
+    "yeshwantpur": "Yeshwanthpur",
+    "rajaji nagar": "Rajajinagar",
+    "vijaya nagar": "Vijayanagar",
+    "shivaji nagar": "Shivajinagar",
+    "malleshwaram": "Malleswaram",
+    "halasuru": "Ulsoor",
+    "byappanahalli": "Baiyappanahalli",
+    "इंदिरानगर": "Indiranagar",
+    "इंदिरा नगर": "Indiranagar",
+    "कोरमंगला": "Koramangala",
+    "वाइटफील्ड": "Whitefield",
+    "व्हाइटफील्ड": "Whitefield",
+    "इलेक्ट्रॉनिक सिटी": "Electronic City",
+    "सिल्क बोर्ड": "Silk Board",
+    "मराठाहल्ली": "Marathahalli",
+    "एमजी रोड": "MG Road",
+    "जयनगर": "Jayanagar",
+    "जय नगर": "Jayanagar",
+    "जेपी नगर": "JP Nagar",
+    "यशवंतपुर": "Yeshwanthpur",
+    "हेब्बाल": "Hebbal",
+    "एयरपोर्ट": "Airport",
+    "हवाई अड्डा": "Airport",
+    "केआर पुरम": "KR Puram",
+    "बनशंकरी": "Banashankari",
+    "बेलंदूर": "Bellandur",
+    "एचएसआर": "HSR Layout",
+    "बीटीएम": "BTM Layout",
+    "सरजापुर": "Sarjapur Road",
+    "राजाजीनगर": "Rajajinagar",
+    "मल्लेश्वरम": "Malleswaram",
+    "शिवाजीनगर": "Shivajinagar",
+    "येलहंका": "Yelahanka",
+    "डोमलूर": "Domlur",
+    "बनासवाड़ी": "Banaswadi",
+    "केंगेरी": "Kengeri"
   },
   "routes": [
     {
@@ -38,7 +151,7 @@
       "from": "Majestic", "to": "Indiranagar", "mode": "Metro", "line": "Purple Line",
       "board_stop": "Majestic Metro Station", "alight_stop": "Indiranagar Metro Station",
       "eta_min": 25, "fare_inr": 30,
-      "stop_sequence": ["Majestic", "MG Road", "Trinity", "Indiranagar"]
+      "stop_sequence": ["Majestic", "MG Road", "Trinity", "Halasuru", "Indiranagar"]
     },
     {
       "from": "Majestic", "to": "MG Road", "mode": "Metro", "line": "Purple Line",
@@ -99,6 +212,204 @@
       "board_stop": "Majestic Bus Stand Platform 3", "alight_stop": "Yelahanka Bus Stand",
       "eta_min": 50, "fare_inr": 32,
       "stop_sequence": ["Majestic", "Hebbal", "Yelahanka"]
+    },
+    {
+      "from": "Majestic", "to": "HSR Layout", "mode": "Bus", "line": "BMTC 342F",
+      "board_stop": "Majestic Bus Stand Platform 16", "alight_stop": "HSR Layout BDA Complex",
+      "eta_min": 55, "fare_inr": 40,
+      "stop_sequence": ["Majestic", "Richmond Circle", "Koramangala", "Silk Board", "HSR Layout"]
+    },
+    {
+      "from": "Majestic", "to": "BTM Layout", "mode": "Bus", "line": "BMTC 365",
+      "board_stop": "Majestic Bus Stand Platform 15", "alight_stop": "BTM Layout Water Tank",
+      "eta_min": 45, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Lalbagh", "Dairy Circle", "BTM Layout"]
+    },
+    {
+      "from": "Majestic", "to": "Bellandur", "mode": "Bus", "line": "BMTC 500CA",
+      "board_stop": "Majestic Bus Stand Platform 18", "alight_stop": "Bellandur Gate",
+      "eta_min": 65, "fare_inr": 50,
+      "stop_sequence": ["Majestic", "Koramangala", "Silk Board", "Agara", "Bellandur"]
+    },
+    {
+      "from": "Majestic", "to": "Sarjapur Road", "mode": "Bus", "line": "BMTC 342A",
+      "board_stop": "Majestic Bus Stand Platform 18", "alight_stop": "Sarjapur Road Junction",
+      "eta_min": 70, "fare_inr": 50,
+      "stop_sequence": ["Majestic", "Koramangala", "Agara", "Bellandur", "Sarjapur Road"]
+    },
+    {
+      "from": "Majestic", "to": "JP Nagar", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "JP Nagar Metro Station",
+      "eta_min": 25, "fare_inr": 25,
+      "stop_sequence": ["Majestic", "National College", "Jayanagar", "Banashankari", "JP Nagar"]
+    },
+    {
+      "from": "Majestic", "to": "Rajajinagar", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Rajajinagar Metro Station",
+      "eta_min": 12, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "Srirampura", "Kuvempu Road", "Rajajinagar"]
+    },
+    {
+      "from": "Majestic", "to": "Malleswaram", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Mantri Square Sampige Road",
+      "eta_min": 10, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "Sampige Road", "Malleswaram"]
+    },
+    {
+      "from": "Majestic", "to": "Vijayanagar", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Vijayanagar Metro Station",
+      "eta_min": 15, "fare_inr": 20,
+      "stop_sequence": ["Majestic", "Magadi Road", "Hosahalli", "Vijayanagar"]
+    },
+    {
+      "from": "Majestic", "to": "Bannerghatta", "mode": "Bus", "line": "BMTC 365J",
+      "board_stop": "Majestic Bus Stand Platform 12", "alight_stop": "Bannerghatta Circle",
+      "eta_min": 75, "fare_inr": 55,
+      "stop_sequence": ["Majestic", "Lalbagh", "Dairy Circle", "Meenakshi Mall", "Bannerghatta"]
+    },
+    {
+      "from": "Majestic", "to": "Domlur", "mode": "Bus", "line": "BMTC 335E",
+      "board_stop": "Majestic Bus Stand Platform 19", "alight_stop": "Domlur Flyover",
+      "eta_min": 35, "fare_inr": 25,
+      "stop_sequence": ["Majestic", "MG Road", "Trinity", "Domlur"]
+    },
+    {
+      "from": "Majestic", "to": "Ulsoor", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Halasuru Metro Station",
+      "eta_min": 20, "fare_inr": 25,
+      "stop_sequence": ["Majestic", "Cubbon Park", "MG Road", "Trinity", "Ulsoor"]
+    },
+    {
+      "from": "Majestic", "to": "Shivajinagar", "mode": "Bus", "line": "BMTC 114",
+      "board_stop": "Majestic Bus Stand Platform 2", "alight_stop": "Shivajinagar Bus Stand",
+      "eta_min": 15, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "KR Circle", "Cubbon Park", "Shivajinagar"]
+    },
+    {
+      "from": "Majestic", "to": "Cubbon Park", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Cubbon Park Metro Station",
+      "eta_min": 8, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "Vidhana Soudha", "Cubbon Park"]
+    },
+    {
+      "from": "Majestic", "to": "Lalbagh", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Lalbagh Metro Station",
+      "eta_min": 12, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "Chickpet", "KR Market", "National College", "Lalbagh"]
+    },
+    {
+      "from": "Majestic", "to": "Peenya", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Peenya Metro Station",
+      "eta_min": 28, "fare_inr": 30,
+      "stop_sequence": ["Majestic", "Yeshwanthpur", "Goraguntepalya", "Peenya"]
+    },
+    {
+      "from": "Majestic", "to": "Kengeri", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Kengeri Metro Station",
+      "eta_min": 35, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Vijayanagar", "Mysore Road", "RR Nagar", "Kengeri"]
+    },
+    {
+      "from": "Majestic", "to": "RR Nagar", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Rajarajeshwari Nagar Metro Station",
+      "eta_min": 25, "fare_inr": 28,
+      "stop_sequence": ["Majestic", "Vijayanagar", "Mysore Road", "Nayandahalli", "RR Nagar"]
+    },
+    {
+      "from": "Majestic", "to": "Basavanagudi", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "National College Metro Station",
+      "eta_min": 12, "fare_inr": 15,
+      "stop_sequence": ["Majestic", "Chickpet", "KR Market", "Basavanagudi"]
+    },
+    {
+      "from": "Majestic", "to": "Frazer Town", "mode": "Bus", "line": "BMTC 290E",
+      "board_stop": "Majestic Bus Stand Platform 4", "alight_stop": "Frazer Town Coles Park",
+      "eta_min": 25, "fare_inr": 20,
+      "stop_sequence": ["Majestic", "Shivajinagar", "Benson Town", "Frazer Town"]
+    },
+    {
+      "from": "Majestic", "to": "RT Nagar", "mode": "Bus", "line": "BMTC 276",
+      "board_stop": "Majestic Bus Stand Platform 6", "alight_stop": "RT Nagar Police Station",
+      "eta_min": 30, "fare_inr": 25,
+      "stop_sequence": ["Majestic", "Mekhri Circle", "Ganganagar", "RT Nagar"]
+    },
+    {
+      "from": "Majestic", "to": "Brookefield", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Kundalahalli Metro Station",
+      "eta_min": 48, "fare_inr": 45,
+      "stop_sequence": ["Majestic", "Indiranagar", "KR Puram", "Seetharampalya", "Brookefield"]
+    },
+    {
+      "from": "Majestic", "to": "Kundalahalli", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Kundalahalli Metro Station",
+      "eta_min": 48, "fare_inr": 45,
+      "stop_sequence": ["Majestic", "Indiranagar", "KR Puram", "Garudacharpalya", "Kundalahalli"]
+    },
+    {
+      "from": "Majestic", "to": "Hoodi", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Hoodi Metro Station",
+      "eta_min": 45, "fare_inr": 42,
+      "stop_sequence": ["Majestic", "Indiranagar", "Baiyappanahalli", "KR Puram", "Hoodi"]
+    },
+    {
+      "from": "Majestic", "to": "Mahadevapura", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Singayyanapalya Metro Station",
+      "eta_min": 42, "fare_inr": 40,
+      "stop_sequence": ["Majestic", "Indiranagar", "Baiyappanahalli", "KR Puram", "Mahadevapura"]
+    },
+    {
+      "from": "Majestic", "to": "Nagavara", "mode": "Bus", "line": "BMTC 291",
+      "board_stop": "Majestic Bus Stand Platform 5", "alight_stop": "Nagavara Junction",
+      "eta_min": 45, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Shivajinagar", "HBR Layout", "Nagavara"]
+    },
+    {
+      "from": "Majestic", "to": "Manyata Tech Park", "mode": "Bus", "line": "BMTC 500H",
+      "board_stop": "Majestic Bus Stand Platform 5", "alight_stop": "Manyata Tech Park Gate",
+      "eta_min": 50, "fare_inr": 40,
+      "stop_sequence": ["Majestic", "Mekhri Circle", "Hebbal", "Nagavara", "Manyata Tech Park"]
+    },
+    {
+      "from": "Majestic", "to": "Hennur", "mode": "Bus", "line": "BMTC 292",
+      "board_stop": "Majestic Bus Stand Platform 4", "alight_stop": "Hennur Cross",
+      "eta_min": 50, "fare_inr": 38,
+      "stop_sequence": ["Majestic", "Shivajinagar", "Kalyan Nagar", "Hennur"]
+    },
+    {
+      "from": "Majestic", "to": "Kammanahalli", "mode": "Bus", "line": "BMTC 301",
+      "board_stop": "Majestic Bus Stand Platform 4", "alight_stop": "Kammanahalli Main Road",
+      "eta_min": 40, "fare_inr": 30,
+      "stop_sequence": ["Majestic", "Shivajinagar", "Banaswadi", "Kammanahalli"]
+    },
+    {
+      "from": "Majestic", "to": "Kalyan Nagar", "mode": "Bus", "line": "BMTC 301A",
+      "board_stop": "Majestic Bus Stand Platform 4", "alight_stop": "Kalyan Nagar Bus Stop",
+      "eta_min": 42, "fare_inr": 32,
+      "stop_sequence": ["Majestic", "Shivajinagar", "Banaswadi", "Kalyan Nagar"]
+    },
+    {
+      "from": "Majestic", "to": "Banaswadi", "mode": "Bus", "line": "BMTC 300B",
+      "board_stop": "Majestic Bus Stand Platform 4", "alight_stop": "Banaswadi Bus Stop",
+      "eta_min": 35, "fare_inr": 28,
+      "stop_sequence": ["Majestic", "Shivajinagar", "Frazer Town", "Banaswadi"]
+    },
+    {
+      "from": "Majestic", "to": "Tin Factory", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Benniganahalli Metro Station",
+      "eta_min": 30, "fare_inr": 30,
+      "stop_sequence": ["Majestic", "MG Road", "Indiranagar", "Baiyappanahalli", "Tin Factory"]
+    },
+    {
+      "from": "Majestic", "to": "Baiyappanahalli", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Baiyappanahalli Metro Station",
+      "eta_min": 28, "fare_inr": 30,
+      "stop_sequence": ["Majestic", "MG Road", "Indiranagar", "Swami Vivekananda Road", "Baiyappanahalli"]
+    },
+    {
+      "from": "Majestic", "to": "Bommanahalli", "mode": "Bus", "line": "BMTC 500D",
+      "board_stop": "Majestic Bus Stand Platform 14", "alight_stop": "Bommanahalli Bus Stop",
+      "eta_min": 55, "fare_inr": 45,
+      "stop_sequence": ["Majestic", "Lalbagh", "Silk Board", "BTM Layout", "Bommanahalli"]
     }
   ]
 }
