@@ -1,0 +1,104 @@
+{
+  "origin_default": "Majestic",
+  "stops": [
+    "Majestic", "Silk Board", "Electronic City", "Whitefield", "Indiranagar",
+    "MG Road", "Koramangala", "Marathahalli", "Hebbal", "Yeshwanthpur",
+    "Banashankari", "Jayanagar", "KR Puram", "Airport", "Yelahanka"
+  ],
+  "aliases": {
+    "e city": "Electronic City",
+    "ecity": "Electronic City",
+    "silkboard": "Silk Board",
+    "kr pura": "KR Puram",
+    "whitefeild": "Whitefield",
+    "mg road": "MG Road",
+    "koramangla": "Koramangala",
+    "marathalli": "Marathahalli"
+  },
+  "routes": [
+    {
+      "from": "Majestic", "to": "Silk Board", "mode": "Metro", "line": "Purple Line + Feeder Bus",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Silk Board Bus Stop",
+      "eta_min": 45, "fare_inr": 40,
+      "stop_sequence": ["Majestic", "Chickpet", "National College", "South End Circle", "Jayanagar", "Banashankari", "Silk Board"]
+    },
+    {
+      "from": "Majestic", "to": "Electronic City", "mode": "Bus", "line": "BMTC 500D",
+      "board_stop": "Majestic Bus Stand Platform 14", "alight_stop": "Electronic City Toll Gate",
+      "eta_min": 70, "fare_inr": 55,
+      "stop_sequence": ["Majestic", "Silk Board", "BTM Layout", "Bommanahalli", "Electronic City"]
+    },
+    {
+      "from": "Majestic", "to": "Whitefield", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Whitefield (Kadugodi) Metro Station",
+      "eta_min": 55, "fare_inr": 50,
+      "stop_sequence": ["Majestic", "MG Road", "Indiranagar", "Baiyappanahalli", "KR Puram", "Whitefield"]
+    },
+    {
+      "from": "Majestic", "to": "Indiranagar", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Indiranagar Metro Station",
+      "eta_min": 25, "fare_inr": 30,
+      "stop_sequence": ["Majestic", "MG Road", "Trinity", "Indiranagar"]
+    },
+    {
+      "from": "Majestic", "to": "MG Road", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "MG Road Metro Station",
+      "eta_min": 15, "fare_inr": 20,
+      "stop_sequence": ["Majestic", "Cubbon Park", "MG Road"]
+    },
+    {
+      "from": "Majestic", "to": "Koramangala", "mode": "Bus", "line": "BMTC 500K",
+      "board_stop": "Majestic Bus Stand Platform 17", "alight_stop": "Koramangala Water Tank",
+      "eta_min": 50, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Lalbagh", "Dairy Circle", "Koramangala"]
+    },
+    {
+      "from": "Majestic", "to": "Marathahalli", "mode": "Metro", "line": "Purple Line + Feeder",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Marathahalli Bridge",
+      "eta_min": 60, "fare_inr": 45,
+      "stop_sequence": ["Majestic", "Indiranagar", "Baiyappanahalli", "KR Puram", "Marathahalli"]
+    },
+    {
+      "from": "Majestic", "to": "Hebbal", "mode": "Bus", "line": "BMTC 300",
+      "board_stop": "Majestic Bus Stand Platform 5", "alight_stop": "Hebbal Flyover",
+      "eta_min": 40, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Mekhri Circle", "Hebbal"]
+    },
+    {
+      "from": "Majestic", "to": "Yeshwanthpur", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Yeshwanthpur Metro Station",
+      "eta_min": 20, "fare_inr": 25,
+      "stop_sequence": ["Majestic", "Mahalakshmi", "Yeshwanthpur"]
+    },
+    {
+      "from": "Majestic", "to": "Banashankari", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Banashankari Metro Station",
+      "eta_min": 20, "fare_inr": 22,
+      "stop_sequence": ["Majestic", "National College", "South End Circle", "Banashankari"]
+    },
+    {
+      "from": "Majestic", "to": "Jayanagar", "mode": "Metro", "line": "Green Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "Jayanagar Metro Station",
+      "eta_min": 15, "fare_inr": 18,
+      "stop_sequence": ["Majestic", "National College", "Jayanagar"]
+    },
+    {
+      "from": "Majestic", "to": "KR Puram", "mode": "Metro", "line": "Purple Line",
+      "board_stop": "Majestic Metro Station", "alight_stop": "KR Puram Metro Station",
+      "eta_min": 35, "fare_inr": 35,
+      "stop_sequence": ["Majestic", "Indiranagar", "Baiyappanahalli", "KR Puram"]
+    },
+    {
+      "from": "Majestic", "to": "Airport", "mode": "Bus", "line": "BMTC Vayu Vajra KIA-5",
+      "board_stop": "Majestic Bus Stand Platform 1", "alight_stop": "Kempegowda Airport",
+      "eta_min": 75, "fare_inr": 110,
+      "stop_sequence": ["Majestic", "Hebbal", "Yelahanka", "Airport"]
+    },
+    {
+      "from": "Majestic", "to": "Yelahanka", "mode": "Bus", "line": "BMTC 290",
+      "board_stop": "Majestic Bus Stand Platform 3", "alight_stop": "Yelahanka Bus Stand",
+      "eta_min": 50, "fare_inr": 32,
+      "stop_sequence": ["Majestic", "Hebbal", "Yelahanka"]
+    }
+  ]
+}

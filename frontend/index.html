@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Raasta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="lang-screen" class="screen">
+  <h1>Raasta</h1>
+  <p class="sub">अपनी भाषा चुनें / Choose your language</p>
+  <div class="lang-grid">
+    <button class="lang-btn" data-lang="hi-IN" data-name="हिन्दी">हिन्दी</button>
+    <button class="lang-btn" data-lang="ta-IN" data-name="தமிழ்">தமிழ்</button>
+    <button class="lang-btn" data-lang="te-IN" data-name="తెలుగు">తెలుగు</button>
+    <button class="lang-btn" data-lang="bn-IN" data-name="বাংলা">বাংলা</button>
+    <button class="lang-btn" data-lang="en-IN" data-name="English">English</button>
+  </div>
+</div>
+
+<div id="home-screen" class="screen hidden">
+  <div class="topbar">
+    <span id="key-badge" class="badge hidden"></span>
+    <button id="change-lang" class="link-btn">🌐</button>
+  </div>
+
+  <div class="mode-tabs">
+    <button id="tab-get-there" class="tab active">Get There</button>
+    <button id="tab-talk" class="tab">Talk to Someone</button>
+  </div>
+
+  <section id="mode-get-there" class="mode-panel">
+    <p class="prompt" id="get-there-prompt">Tap the mic and say where you want to go</p>
+    <button id="mic-btn" class="mic-btn">🎤</button>
+    <p id="transcript" class="transcript"></p>
+    <div id="quick-dest" class="quick-phrases"></div>
+
+    <div id="trip-card" class="card hidden">
+      <h2 id="trip-dest"></h2>
+      <p id="trip-mode"></p>
+      <p><strong>Board at:</strong> <span id="trip-board"></span></p>
+      <p><strong>Get off at:</strong> <span id="trip-alight"></span></p>
+      <p><strong>Time:</strong> <span id="trip-time"></span> &nbsp; <strong>Fare:</strong> ₹<span id="trip-fare"></span></p>
+      <button id="start-trip-btn" class="primary-btn">Start Trip</button>
+    </div>
+
+    <div id="trip-live" class="card hidden">
+      <h3>On the way to <span id="live-dest"></span></h3>
+      <p id="live-stop" class="live-stop"></p>
+      <div id="stepper" class="stepper"></div>
+      <button id="stop-trip-btn" class="link-btn">End trip</button>
+    </div>
+  </section>
+
+  <section id="mode-talk" class="mode-panel hidden">
+    <div class="split">
+      <div class="split-pane">
+        <h3 id="talk-user-lang-label">You</h3>
+        <button id="talk-mic-user" class="mic-btn small">🎤</button>
+        <p id="talk-user-text" class="transcript"></p>
+      </div>
+      <div class="split-pane">
+        <h3>ಕನ್ನಡ (Kannada)</h3>
+        <button id="talk-mic-kn" class="mic-btn small">🎤</button>
+        <p id="talk-kn-text" class="transcript"></p>
+      </div>
+    </div>
+    <div id="talk-log" class="talk-log"></div>
+    <div class="quick-phrases">
+      <button class="phrase-btn" data-kn="ಮೀಟರ್ ಹಾಕ್ತೀರಾ?">Will you go by meter?</button>
+      <button class="phrase-btn" data-kn="ಇದು ಎಷ್ಟು?">How much is this?</button>
+      <button class="phrase-btn" data-kn="ಸ್ವಲ್ಪ ನಿಧಾನ ಮಾತಾಡಿ">Please speak slowly</button>
+      <button class="phrase-btn" data-kn="ಧನ್ಯವಾದಗಳು">Thank you</button>
+    </div>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
